@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aberdeen FC Lineup Selector</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f0; margin: 0; padding: 0; }
+        header { background-color: #d71920; color: white; padding: 20px; text-align: center; }
+        #controls { text-align: center; margin: 20px; }
+        #pitch {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #007a33;
+            border-radius: 10px;
+        }
+        .line {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .player {
+            background-color: white;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .player label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        select {
+            width: 100%;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aberdeen FC Lineup Selector</h1>
+    </header>
+    <div id="controls">
+        <label for="formation">Choose Formation:</label>
+        <select id="formation" onchange="renderFormation()">
+            <option value="4-4-2">4-4-2</option>
+            <option value="4-3-3">4-3-3</option>
+            <option value="3-5-2">3-5-2</option>
+            <option value="4-2-3-1">4-2-3-1</option>
+            <option value="4-1-4-1">4-1-4-1</option>
+            <option value="5-4-1">5-4-1</option>
+        </select>
+    </div>
+    <div id="pitch"></div>
+
+    <script>
+        const players = [
+            "Dimitar Mitov", "Nicky Devlin", "Graeme Shinnie", "Mats Knoester", "Sivert Heltne Nilsen",
+            "Adil Aouchiche", "Dante Polvara", "Kusini Yengi", "Leighton Clarkson", "Nicolas Milanovic",
+            "Nicholas Suman", "Kenan Bilalović", "Fletcher Boyd", "Ante Palaversa", "Ester Sokler",
+            "Shayden Morris", "Gavin Molloy", "Jack Milne", "Ryan Duncan", "Kristers Tobers",
+            "Alfie Dorrington", "Alexander Jensen", "Kjartan Már Kjartansson", "Peter Ambrose",
+            "Dylan Lobban", "Rodrigo Vitols", "Emmanuel Gyamfi", "Topi Keskinen", "Marko Lazetić"
+        ];
+
+        const formations = {
+            "4-4-2": [["GK"], ["RB", "CB", "CB", "LB"], ["RM", "CM", "CM", "LM"], ["ST", "ST"]],
+            "4-3-3": [["GK"], ["RB", "CB", "CB", "LB"], ["CM", "CM", "CM"], ["RW", "ST", "LW"]],
+            "3-5-2": [["GK"], ["CB", "CB", "CB"], ["RM", "CM", "CM", "CM", "LM"], ["ST", "ST"]],
+            "4-2-3-1": [["GK"], ["RB", "CB", "CB", "LB"], ["CDM", "CDM"], ["RW", "CAM", "LW"], ["ST"]],
+            "4-1-4-1": [["GK"], ["RB", "CB", "CB", "LB"], ["CDM"], ["RW", "CM", "CM", "LW"], ["ST"]],
+            "5-4-1": [["GK"], ["RB", "CB", "CB", "CB", "LB"], ["RM", "CM", "CM", "LM"], ["ST"]]
+        };
+
+        function renderFormation() {
+            const formation = document.getElementById("formation").value;
+            const pitch = document.getElementById("pitch");
+            pitch.innerHTML = "";
+
+            formations[formation].forEach(line => {
+                const lineDiv = document.createElement("div");
+                lineDiv.className = "line";
+                line.forEach(pos => {
+                    const div = document.createElement("div");
+                    div.className = "player";
+                    div.innerHTML = `<label>${pos}</label><select>${players.map(p => `<option value='${p}'>${p}</option>`).join("")}</select>`;
+                    lineDiv.appendChild(div);
+                });
+                pitch.appendChild(lineDiv);
+            });
+        }
+
+        renderFormation();
+    </script>
+</body>
+</html>
